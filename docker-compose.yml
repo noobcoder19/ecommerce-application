@@ -1,5 +1,3 @@
-version: "3.8"
-
 services:
   zipkin:
     image: openzipkin/zipkin:latest
@@ -10,7 +8,7 @@ services:
       - ecommerce-network
 
   order-db:
-    image: postgres
+    image: postgres:15
     container_name: order-db
     environment:
       - POSTGRES_DB=orderDB
@@ -22,7 +20,7 @@ services:
       - order-db-data:/var/lib/postgresql/data
 
   inventory-db:
-    image: postgres
+    image: postgres:15
     container_name: inventory-db
     environment:
       - POSTGRES_DB=inventoryDB
@@ -34,13 +32,13 @@ services:
       - inventory-db-data:/var/lib/postgresql/data
 
   discovery-service:
-    image: anuj55149/discovery-service
+    image: shuvam1919/ecommerce-discovery-service:latest
     container_name: discovery-service
     networks:
       - ecommerce-network
 
   config-server:
-    image: anuj55149/config-server
+    image: shuvam1919/ecommerce-config-server:latest
     container_name: config-server
     networks:
       - ecommerce-network
@@ -48,7 +46,7 @@ services:
       - discovery-service
 
   inventory-service:
-    image: anuj55149/inventory-service
+    image: shuvam1919/ecommerce-inventory-service:latest
     container_name: inventory-service
     networks:
       - ecommerce-network
@@ -58,7 +56,7 @@ services:
       - inventory-db
 
   order-service:
-    image: anuj55149/order-service
+    image: shuvam1919/ecommerce-order-service:latest
     container_name: order-service
     networks:
       - ecommerce-network
@@ -68,7 +66,7 @@ services:
       - order-db
 
   api-gateway:
-    image: anuj55149/api-gateway
+    image: shuvam1919/ecommerce-api-gateway:latest
     container_name: api-gateway
     networks:
       - ecommerce-network

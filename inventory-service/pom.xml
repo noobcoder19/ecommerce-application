@@ -125,7 +125,7 @@
 				<version>3.4.4</version>
 				<configuration>
 					<to>
-						<image>docker.io/anuj55149/ecommerce-${project.name}:${project.version}</image>
+						<image>docker.io/shuvam1919/ecommerce-${project.name}:${project.version}</image>
 						<tags>
 							<tag>latest</tag>
 						</tags>
